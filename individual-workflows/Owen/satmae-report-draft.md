@@ -36,7 +36,7 @@ I used the optimiser Adam to train the weights in the classification layer. With
 
 ![Two validation panels showing the five-rate sweep and a zoom above 90 percent accuracy](parameter-sweep-results.png)
 
-*Figure 2. Validation accuracy over the 150 epoch sweep for the validation levels.*
+*Figure 2. Validation accuracy over the 150 epoch sweep for the different learning rates.*
 
 These results allow us to understand the characteristics of learning rates that are too high and too low and use this to inform our choice between the three more reasonable candidates. The results demonstrate how slow 0.000001 learns, starting at 11.11% and still climbing near epoch 150, from 61.39% at epoch 140 to 62.62% at epoch 150. In the lower panel, the learning rate 10 sometimes reaches around 96%, but repeatedly drops by one or two percentage points between epochs. The 0.003 curve is generally the highest once training gets going and reaches its 150-epoch peak of 96.78% at epoch 143 (marked by the star). However, the accuracy begins to plateau at some point before this and training for 143 epochs may not be ideal. This led me to crown 0.003 as the winning learning rate, but I still had to decide how many epochs to train for. I could have picked the highest point on the curve, but this would have made my choice depend on a single validation score that could partly reflect a short-term fluctuation. So, I looked for the start of the plateau because that was where validation accuracy first settled close to the level it reached eventually but avoids the extra epochs which take more time and bring little sustained improvement. [Individual workflow, Section 4](../dst-sprint-2/individual-workflows/Owen/SatMAE.ipynb)
 
